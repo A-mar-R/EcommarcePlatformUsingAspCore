@@ -1,0 +1,22 @@
+﻿
+
+
+<link href="~/css/SellerDashBoardStyle.css" rel="stylesheet" />
+
+@if (TempData["Message4"] != null)
+{
+    <div id="successToast" class="success-toast">
+        <span class="toast-icon">✓</span>
+        <span>@TempData["Message4"]</span>
+    </div>
+}
+
+<script>
+        setTimeout(function () {
+        let toast = document.getElementById("successToast");
+        if (toast) {
+            toast.classList.add("fade-out");
+            setTimeout(() => toast.remove(), 500);
+        }
+    }, 5000);
+</script>

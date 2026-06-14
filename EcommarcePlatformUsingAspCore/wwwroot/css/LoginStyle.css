@@ -1,0 +1,36 @@
+﻿
+/* Parent Card */
+.main-card {
+    width: 900px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    border-radius: 25px;
+    border: 1px solid rgba(255,255,255,0.15);
+}
+
+/* Child Cards */
+.login-card {
+    background: rgba(255,255,255,0.12);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+    .login-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    }
+
+    .login-card h1 {
+        font-size: 60px;
+    }
+
+    .login-card p {
+        color: #d1d5db;
+    }
+
+.btn {
+    border-radius: 30px;
+    font-weight: 600;
+}

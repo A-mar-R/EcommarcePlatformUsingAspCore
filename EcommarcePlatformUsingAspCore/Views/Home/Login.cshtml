@@ -1,0 +1,62 @@
+﻿
+
+
+
+    <link href="~/css/LoginStyle.css" rel="stylesheet" />
+
+
+<div class="container vh-100 d-flex justify-content-center align-items-center">
+    <div class="main-card card border-0 shadow-lg p-4">
+        <div class="card-body">
+
+            <h1 class="text-center text-white mb-4">
+                Choose Login Type
+            </h1>
+
+            <div class="row g-4">
+
+                <!-- User Card -->
+                <div class="col-md-6">
+                    <div class="login-card card text-center h-100">
+                        <div class="card-body">
+                            <h1>👤</h1>
+                            <h3>User Login</h3>
+
+                            <p>
+                                Browse products, add items to cart,
+                                place orders and track purchases.
+                            </p>
+
+                            <a asp-action="UserLogin" asp-controller="Home"
+                               class="btn btn-primary px-4">
+                                Login as User
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seller Card -->
+                <div class="col-md-6">
+                    <div class="login-card card text-center h-100">
+                        <div class="card-body">
+                            <h1>🏪</h1>
+                            <h3>Seller Login</h3>
+
+                            <p>
+                                Manage products, inventory,
+                                orders and sales reports.
+                            </p>
+
+                            <a asp-action="SellerLogin" asp-controller="Home"
+                               class="btn btn-success px-4">
+                                Login as Seller
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,126 @@
+﻿@model SellerInfo
+
+@{
+    ViewData["Title"] = "User Registration";
+}
+
+<link href="~/css/RegisterStyle.css" rel="stylesheet" />
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+@if (TempData["Message12"] != null)
+{
+    <div id="errorToast" class="error-toast">
+        <span class="toast-icon">X</span>
+        <span>@TempData["Message12"]</span>
+    </div>
+}
+@if (TempData["Message13"] != null)
+{
+    <div id="errorToast" class="error-toast">
+        <span class="toast-icon">X</span>
+        <span>@TempData["Message13"]</span>
+    </div>
+}
+@if (TempData["Message14"] != null)
+{
+    <div id="errorToast" class="error-toast">
+        <span class="toast-icon">X</span>
+        <span>@TempData["Message14"]</span>
+    </div>
+}
+
+<div class="register-container">
+    <div class="register-card">
+
+        <div class="back-arrow">
+            <a asp-action="SellerLogin" asp-controller="Home">
+                <i class="bi bi-arrow-left-circle-fill"></i>
+                <span>Go Back</span>
+            </a>
+        </div>
+
+        <div class="text-center mb-4">
+            <h1 class="register-title">Create Account</h1>
+            <p class="register-subtitle">
+                Join our E-Commerce Platform
+            </p>
+        </div>
+
+       
+
+        <form asp-action="RegisterSeller" method="post">
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="SellerFirstName" class="form-label">Enter First Name</label>
+                    <input asp-for="SellerFirstName" class="form-control custom-input" />
+                    <span asp-validation-for="SellerFirstName" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label asp-for="SellerLastName" class="form-label">Enter Last Name</label>
+                    <input asp-for="SellerLastName" class="form-control custom-input" />
+                    <span asp-validation-for="SellerLastName" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Dob" class="form-label">Enter Date of Birth</label>
+                <input asp-for="Dob" class="form-control custom-input" />
+                <span asp-validation-for="Dob" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="SellerEmail" class="form-label">Enter Email</label>
+                <input asp-for="SellerEmail" class="form-control custom-input" />
+                <span asp-validation-for="SellerEmail" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="SellerPhone" class="form-label">Enter Phone Number</label>
+                <input asp-for="SellerPhone" class="form-control custom-input" />
+                <span asp-validation-for="SellerPhone" class="text-danger"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="SellerPassword" class="form-label">Enter Strong Password</label>
+                <input asp-for="SellerPassword"
+                       type="password"
+                       class="form-control custom-input" />
+                <span asp-validation-for="SellerPassword" class="text-danger"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="ConfirmPassword" class="form-label">
+                    Confirm Password
+                </label>
+                <input asp-for="ConfirmPassword"
+                       type="password"
+                       class="form-control custom-input" />
+                <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn register-btn">
+                Create Account
+            </button>
+
+            <div class="text-center mt-3">
+                <a asp-action="SellerLogin"
+                   asp-controller="Home"
+                   class="link-underline">
+                    Back
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>
+<script>
+        setTimeout(function () {
+        let errorToast = document.getElementById("errorToast");
+        if (errorToast) {
+            errorToast.classList.add("fade-out");
+            setTimeout(() => errorToast.remove(), 500);
+        }
+    }, 5000);
+</script>
